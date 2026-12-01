@@ -42,3 +42,20 @@ def test_package_data_and_generics_exported():
     assert hasattr(pytopenair, "OpenairResult")
     assert hasattr(pytopenair, "results")
     assert pytopenair.mydata.shape == (65533, 10)
+
+
+def test_interactive_exports_available():
+    for name in [
+        "OpenairExplorer",
+        "explore",
+        "generate_marimo_app",
+        "metaMap",
+        "polarMap",
+        "polarPlot3D",
+        "rasterScatter",
+        "to_map",
+        "to_plotly",
+        "trajMap",
+        "trajPlot3D",
+    ]:
+        assert hasattr(pytopenair, name), f"Missing interactive export: {name}"

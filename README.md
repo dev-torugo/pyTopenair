@@ -16,8 +16,14 @@ For local development with `uv`:
 
 ```bash
 uv venv .venv --python 3.12
-uv pip install --python .venv/bin/python -e ".[dev]"
+uv pip install --python .venv/bin/python -e ".[dev,interactive]"
 .venv/bin/pytest
+```
+
+Or install with interactive/3D/geospatial extras (`plotly`, `folium`, `pydeck`):
+
+```bash
+pip install "pyTopenair[interactive] @ git+https://github.com/dev-torugo/pyTopenair.git"
 ```
 
 ## Quick Start
@@ -47,6 +53,11 @@ res.save("wind_rose.png", dpi=150)
 - **Statistics & Regression**: `aqStats`, `modStats`, `calcPercentile`, `runRegression`
 - **Importers (13)**: `importADMS`, `importMeta`, `importUKAQ`, `importAURN`, `importAQE`, `importKCL`, `importLocal`, `importNI`, `importSAQN`, `importWAQN`, `importImperial`, `importEurope`, `importTraj` (with pure-Python `.rds`/`.RData` XDR parser)
 - **Visualizations (22)**: `windRose`, `pollutionRose`, `polarPlot`, `polarFreq`, `polarAnnulus`, `polarCluster`, `polarDiff`, `percentileRose`, `timePlot`, `timeProp`, `timeVariation`, `variationPlot`, `TheilSen`, `smoothTrend`, `trendLevel`, `calendarPlot`, `scatterPlot`, `distPlot`, `corPlot`, `TaylorDiagram`, `conditionalQuantile`, `conditionalEval`, `trajPlot`, `trajLevel`, `trajCluster`
+- **Python-Native Interactive, 3D & Geospatial Extensions**:
+  - `res.to_plotly(view_3d=...)` / `oa.to_plotly(...)` & `oa.polarPlot3D(...)` (interactive Plotly 2D/3D charts across all 22+ plot types)
+  - `res.to_map(animate=..., backend="folium"|"pydeck")`, `oa.trajMap(...)`, `oa.metaMap(...)`, `oa.polarMap(...)` (Leaflet/Folium animated maps, Deck.gl 3D layers, georeferenced station polar/wind roses)
+  - `oa.rasterScatter(...)` & `oa.trajPlot3D(...)` (high-density vectorized 2D scatter binning for large datasets + 3D altitude/pressure trajectories)
+  - `oa.explore(...)` & `oa.generate_marimo_app(...)` (self-contained HTML/JS reactive explorer dashboard & Marimo notebook generator)
 - **Trajectory Distance Helpers**: `distEuclid`, `distAngle`
 
 ## License

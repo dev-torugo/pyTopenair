@@ -128,6 +128,41 @@ class OpenairResult:
         if isinstance(self.main_plot, matplotlib.figure.Figure):
             plt.close(self.main_plot)
 
+    @property
+    def plot_kind(self) -> str:
+        """Infer the originating openair function name from ``call``."""
+        raw = (self.call or "").strip()
+        return raw.split("(")[0].strip() if raw else ""
+
+    def to_plotly(self, **kwargs: Any) -> Any:
+        """Convert this result into an interactive Plotly Figure."""
+        from pytopenair.interactive.plotly_backend import to_plotly
+
+        return to_plotly(self, **kwargs)
+
+    def to_map(self, **kwargs: Any) -> Any:
+        """Convert trajectory/spatial results into an interactive Folium/PyDeck map."""
+        from pytopenair.interactive.geo_maps import to_map
+
+        return to_map(self, **kwargs)
+
+    def to_html(self, filename: str | None = None, **kwargs: Any) -> str:
+        """Render an interactive HTML representation (Plotly) and optionally save to disk."""
+        fig = self.to_plotly(**kwargs)
+        html = fig.to_html(full_html=True, include_plotlyjs="cdn")
+        if filename is not None:
+            from pathlib import Path
+
+            Path(filename).write_text(html, encoding="utf-8")
+        return html
+
+    def explore(self, **kwargs: Any) -> Any:
+        """Launch or return an interactive explorer for the underlying data."""
+        from pytopenair.interactive.explorer import explore
+
+        data = self.as_dataframe(subset=self.subsets[0]) if self.subsets else self.data
+        return explore(data, **kwargs)
+
     def __repr__(self) -> str:
         sub_names = self.subsets
         if sub_names is None:

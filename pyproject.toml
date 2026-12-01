@@ -25,6 +25,8 @@ Repository = "https://github.com/dev-torugo/pyTopenair"
 
 [project.optional-dependencies]
 dev = ["pytest>=8.0", "pyarrow>=15.0"]
+interactive = ["plotly>=5.18", "folium>=0.16", "pydeck>=0.8"]
+all = ["plotly>=5.18", "folium>=0.16", "pydeck>=0.8"]
 
 [tool.setuptools.packages.find]
 where = ["src"]
